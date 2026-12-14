@@ -24,7 +24,7 @@ from picamera2 import Picamera2
 #VARIABLES
 THRESHOLD = 15      #Any desired value from the accelerometer
 REPO_PATH = "/home/esun/Desktop/MITCubeSat" #Put github repo path here. Can test locally w/o repo by setting to following "/home/esun"
-FOLDER_PATH = "Images"
+FOLDER_PATH = "/Images"
 
 #imu and camera initialization
 i2c = board.I2C()
@@ -93,7 +93,7 @@ def take_photo():
                 print(f"Photo saved to {filepath}")
                 
                 # Push photo to GitHub (comment out if not using Git)
-                #git_push()
+                git_push()
                 
                 # Pause to prevent taking multiple photos from a single shake
                 time.sleep(2)
